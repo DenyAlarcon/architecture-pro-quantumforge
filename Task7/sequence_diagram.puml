@@ -1,0 +1,28 @@
+@startuml
+actor "evaluate.py" as evaluator
+participant "RAG pipeline" as rag
+database "FAISS index" as index
+database "logs.jsonl" as logs
+
+evaluator -> rag : question
+rag -> index : search relevant chunks
+
+alt empty index
+    index --> rag : error
+    rag -> logs : save status = fail
+    rag --> evaluator : Я не знаю
+else no relevant chunks
+    index --> rag : empty result
+    rag -> logs : save status = ok
+    rag --> evaluator : Я не знаю
+else invalid chunk or removed topic
+    index --> rag : chunk found
+    rag -> logs : save status = ok
+    rag --> evaluator : Я не знаю
+else normal answer
+    index --> rag : top chunks
+    rag -> rag : build answer
+    rag -> logs : save result
+    rag --> evaluator : answer
+end
+@enduml
