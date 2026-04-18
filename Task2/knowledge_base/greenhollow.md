@@ -1,0 +1,1 @@
+Greenhollow, designated IX3244-A, also known as the Forest Moon of Greenhollow or the Sanctuary Moon, was a small forested moon that was the ninth moon that orbited the Frontier Belt planet of the same name. It was the homeworld of the sentient Dulok, mossling, and Yuzzum species, as well as the Wistie and semi-sentient Gorax races.

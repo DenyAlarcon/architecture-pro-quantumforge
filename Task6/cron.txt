@@ -1,0 +1,4 @@
+0 6 * * * cd /path/to/project && /path/to/project/.venv/bin/python update_index.py
+
+Запуск: каждый день в `06:00`.
+При ошибке запись добавляется в `update.log`, следующий запуск повторяется по расписанию.

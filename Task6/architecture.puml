@@ -1,0 +1,34 @@
+@startuml
+left to right direction
+
+node "cron" as cron
+folder "docs" as source
+rectangle "update_index.py" as script
+collections "Chunks" as chunks
+rectangle "Sentence-Transformers\nall-MiniLM-L6-v2" as embedding_model
+database "faiss.index" as index
+file "update.log" as log
+
+cron --> script : daily 06:00
+source --> script : new or changed .md files
+script --> chunks : split documents
+chunks --> embedding_model : chunk texts
+embedding_model --> script : embeddings
+script --> index : rebuild index
+script --> log : write run status
+
+note bottom of cron
+Periodic launch
+every day at 06:00
+end note
+
+note bottom of log
+Stores:
+- started_at
+- finished_at
+- new_chunks
+- index_size_bytes
+- errors
+end note
+
+@enduml

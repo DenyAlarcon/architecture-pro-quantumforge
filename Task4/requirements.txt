@@ -1,0 +1,9 @@
+faiss-cpu
+langchain-core
+langchain-text-splitters
+numpy
+requests
+sentence-transformers
+sentencepiece
+protobuf
+transformers
